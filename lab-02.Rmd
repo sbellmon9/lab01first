@@ -1,7 +1,7 @@
 ---
 title: "Lab 02 - Plastic waste"
-author: "Insert your name here"
-date: "Insert date here"
+author: "Shatavia Bellmon"
+date: "01/26/2026"
 output: github_document
 ---
 
@@ -16,55 +16,88 @@ library(tidyverse)
 plastic_waste <- read.csv("data/plastic-waste.csv")
 ```
 
-```{r}
-#install.packages("tidyverse")
+View(plastic_waste)
 
-#install.packages("tidyverse")
-
-#install.packages("datasauRus")
-
-#install.packages("datasauRus")
-
-#??datasaurus_dozen
-
-data("datasaurus_dozen")
-
-datasaurus_dozen %>%
-  count(dataset) %>%
-  print()
-#> # A tibble: 13 × 2
-#>    dataset        n
-#>    <chr>      <int>
-#>  1 away         142
-#>  2 bullseye     142
-#>  3 circle       142
-#>  4 dino         142
-#>  5 dots         142
-#>  6 h_lines      142
-#>  7 high_lines   142
-#>  8 slant_down   142
-#>  9 slant_up     142
-#> 10 star         142
-#> 11 v_lines      142
-#> 12 wide_lines   142
-#> 13 x_shape      142
-```
+Warm up
+- The four panes in RStudio are source, console, environment, and files/plots/packages/help/viewer. The source is where your code is written, the console actually shows the code you are running, the environment shows the things you have created in RStudio, and the files/plots/packages/help/viewer pane allow you to browse files and packages. - NA means some data is missing from the dataset.
 
 ## Exercises
 
 ### Exercise 1
 
-1846 rows and 3 variables.
+```{r}
+ggplot(data = plastic_waste, aes(x = plastic_waste_per_cap)) +
+  geom_histogram(binwidth = 0.2)
+```
+```{r}
+plastic_waste %>%
+  filter(plastic_waste_per_cap > 3.5)
+```
 
 ```{r plastic-waste-continent}
-# insert code here
+ggplot(data = plastic_waste, aes (x = plastic_waste_per_cap)) +
+  geom_histogram() + 
+  facet_grid(~continent)
+```
+Asia and Africa have the most amount of plastic per captia compared to the other continents.
+
+```{r}
+ggplot(
+  data = plastic_waste,
+  aes(x = plastic_waste_per_cap)
+) +
+  geom_density()
+```
+```{r}
+ggplot(
+  data = plastic_waste,
+  mapping = aes(
+    x = plastic_waste_per_cap,
+    color = continent
+  )
+) +
+  geom_density()
+```
+
+```{r}
+ggplot(
+  data = plastic_waste,
+  mapping = aes(
+    x = plastic_waste_per_cap,
+    color = continent,
+    fill = continent
+  )
+) +
+  geom_density()
+```
+
+```{r}
+ggplot(
+  data = plastic_waste,
+  mapping = aes(
+    x = plastic_waste_per_cap,
+    color = continent,
+    fill = continent
+  )
+) +
+  geom_density(alpha = 0.7)
 ```
 
 ### Exercise 2
 
 ```{r plastic-waste-density}
-# insert code here
+ggplot(
+  data = plastic_waste,
+  mapping = aes(
+    x = plastic_waste_per_cap,
+    color = continent,
+    fill = continent
+  )
+) +
+  geom_density(alpha = 0.2)
 ```
+
+We defined the color and fill via aesthetics but defined the alpha level via setting because the alpha is not based on the values of a variable in the data, its used to adjust the transparency of the density plot.
 
 ### Exercise 3
 
