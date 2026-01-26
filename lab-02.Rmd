@@ -182,8 +182,25 @@ Neither plot appears to be linearly associated.
 
 Remove this text, and add your answer for Exercise 5 here.
 
-```{r recreate-viz}
-# insert code here
+```{r}
+library(dplyr)
+library(ggplot2)
+
+plastic_waste_clean <- plastic_waste %>%
+  mutate(coastal_prop = coastal_pop / total_pop) %>%
+  filter(plastic_waste_per_cap <= 3)
 ```
+
+
+```{r recreate-viz}
+ggplot(data = plastic_waste_clean, mapping = aes(x= coastal_prop, y= plastic_waste_per_cap,color = continent)) +
+  geom_point(aes(color = continent), size = 2) +
+  labs(title = "Plastic waste vs. coastal population proportion", subtitle = "by continent", x = "Coastal population proportion (Coastal/total population)", y = "Plastic waste per captia") +
+  scale_colour_viridis_d() +
+  geom_smooth(color = "black", fill = "gray70", se = TRUE )
+```
+
+I see a scatter plot with linear association with some outliers across continents.
+
 
 
